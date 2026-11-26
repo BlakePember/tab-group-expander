@@ -31,12 +31,38 @@ const FEEDBACK_MESSAGES = Object.freeze({
 
 const shortcutsListEl = document.getElementById("shortcuts-list");
 const statusMessageEl = document.getElementById("status-message");
+const openSidePanelBtnEl = document.getElementById("open-sidepanel-btn");
 const customizeBtnEl = document.getElementById("customize-shortcuts-btn");
 const actionButtons = Array.from(
   document.querySelectorAll(".action-btn[data-command]")
 );
 
 let statusClearTimer = null;
+let currentWindowId = null;
+
+/**
+ * Pre-fetches the current window ID on popup load so chrome.sidePanel.open()
+ * can be invoked synchronously inside the click handler without losing the
+ * user gesture activation token.
+ */
+async function resolveCurrentWindowId() {
+  try {
+    const [activeTab] = await chrome.tabs.query({
+      active: true,
+      currentWindow: true,
+    });
+    if (typeof activeTab?.windowId === "number") {
+      currentWindowId = activeTab.windowId;
+      return;
+    }
+    const win = await chrome.windows.getCurrent();
+    if (typeof win?.id === "number") {
+      currentWindowId = win.id;
+    }
+  } catch (error) {
+    console.warn("[TabGroup Expander] Failed to resolve window ID:", error);
+  }
+}
 
 /**
  * Splits a Chrome shortcut string into individual keycap tokens.
@@ -166,8 +192,42 @@ for (const button of actionButtons) {
   });
 }
 
+openSidePanelBtnEl.addEventListener("click", () => {
+  if (!chrome.sidePanel?.open) {
+    showStatus("Side Panel requires Chrome 116+", false);
+    return;
+  }
+
+  const openForWindow = (windowId) => {
+    chrome.sidePanel
+      .open({ windowId })
+      .then(() => {
+        window.close();
+      })
+      .catch((error) => {
+        console.warn("[TabGroup Expander] Failed to open side panel:", error);
+        showStatus("Could not open Drag Panel", false);
+      });
+  };
+
+  if (typeof currentWindowId === "number") {
+    openForWindow(currentWindowId);
+    return;
+  }
+
+  // Fallback using callback form to preserve user gesture if clicked before init settled.
+  chrome.windows.getCurrent((win) => {
+    if (typeof win?.id === "number") {
+      openForWindow(win.id);
+    } else {
+      showStatus("Could not determine current window", false);
+    }
+  });
+});
+
 customizeBtnEl.addEventListener("click", () => {
   chrome.tabs.create({ url: "chrome://extensions/shortcuts" });
 });
 
+void resolveCurrentWindowId();
 void renderShortcuts();

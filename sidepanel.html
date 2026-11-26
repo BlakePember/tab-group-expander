@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TabGroup Expander — Drag Panel</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <div class="panel">
+      <header class="panel-header">
+        <div class="header-top">
+          <div class="brand">
+            <img
+              class="brand-icon"
+              src="icons/icon48.png"
+              width="20"
+              height="20"
+              alt=""
+            />
+            <h1 class="brand-title">TabGroup Expander</h1>
+          </div>
+          <span id="summary-pill" class="summary-pill">0 tabs</span>
+        </div>
+        <p class="header-hint">
+          Drag a group's top or bottom edge to expand or shrink it
+        </p>
+      </header>
+
+      <section
+        id="pinned-section"
+        class="pinned-section"
+        aria-labelledby="pinned-heading"
+        hidden
+      >
+        <div class="pinned-header">
+          <h2 id="pinned-heading" class="section-label">
+            <svg
+              class="pin-icon"
+              viewBox="0 0 16 16"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M9.8 2.4l3.8 3.8-1.1 1.1-1.2-.3-2.5 2.5.4 2.1-1.1 1.1-2.5-2.5-2.8 2.8-.9-.9 2.8-2.8-2.5-2.5 1.1-1.1 2.1.4 2.5-2.5-.3-1.2 1.2-1z"
+                fill="currentColor"
+              />
+            </svg>
+            <span>Pinned</span>
+            <span id="pinned-count" class="pinned-count">0</span>
+          </h2>
+          <span class="pinned-note">Non-groupable</span>
+        </div>
+        <div id="pinned-list" class="pinned-list" role="list"></div>
+      </section>
+
+      <!--
+        Persistent capture container: pointer capture is attached to #tab-strip
+        so live DOM re-renders inside #tab-items-host never interrupt an active drag.
+      -->
+      <main id="tab-strip" class="tab-strip" aria-label="Window tabs">
+        <div id="tab-items-host" class="tab-items-host"></div>
+        <div
+          id="drag-preview"
+          class="drag-preview"
+          aria-hidden="true"
+          hidden
+        >
+          <span class="drag-preview-edge"></span>
+        </div>
+      </main>
+
+      <footer class="panel-footer">
+        <p id="status-bar" class="status-bar" role="status" aria-live="polite">
+          Click a tab to focus · Drag group borders to resize
+        </p>
+      </footer>
+    </div>
+
+    <script type="module" src="sidepanel.js"></script>
+  </body>
+</html>
