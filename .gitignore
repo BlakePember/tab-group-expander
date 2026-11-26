@@ -1,0 +1,23 @@
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Packaged extension builds and signing keys
+*.zip
+*.crx
+*.pem
+dist/
+build/
+
+# Logs and editor files
+*.log
+*.swp
+*~
+.vscode/
+.idea/
