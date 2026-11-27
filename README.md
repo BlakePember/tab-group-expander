@@ -39,34 +39,14 @@ A lightweight Chrome Extension (Manifest V3) that lets you quickly extend and sh
 
 ## Package for the Chrome Web Store
 
-Create a `.zip` archive containing only the extension files (excluding `.git`, `.gitignore`, and documentation):
-
-### PowerShell (Windows)
-
-```powershell
-Compress-Archive `
-  -Path manifest.json, background.js, popup.html, popup.css, popup.js, sidepanel.html, sidepanel.css, sidepanel.js, icons `
-  -DestinationPath tab-group-expander.zip `
-  -Force
-```
-
-### Bash (macOS / Linux)
+Run the cross-platform Node packaging script to validate `manifest.json`, icons, and runtime files and produce `dist/tab-group-expander-v<version>.zip` with `manifest.json` at the archive root:
 
 ```bash
-zip -r tab-group-expander.zip \
-  manifest.json background.js popup.html popup.css popup.js \
-  sidepanel.html sidepanel.css sidepanel.js icons/
+node scripts/package.js
 ```
 
-### Submitting to the Chrome Web Store
+The script automatically includes only runtime files (`manifest.json`, `background.js`, `popup.*`, `sidepanel.*`, `icons/*.png`) and excludes `.git`, `.gitignore`, `README.md`, `STORE_LISTING.md`, `scripts/`, `dist/`, and OS/editor metadata files.
 
-1. Go to the [Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole).
-2. Click **New Item** and upload `tab-group-expander.zip`.
-3. Fill in the store listing details and privacy disclosures:
-   - **`tabs` permission justification:** Needed to inspect tab order, titles, favicons, pinned state, and active tab in the current window, focus clicked tabs, group/ungroup adjacent tabs, and open `chrome://extensions/shortcuts` from the popup.
-   - **`tabGroups` permission justification:** Needed to read tab group colors/titles/membership and expand or shrink tab group boundaries.
-   - **`sidePanel` permission justification:** Needed to display the vertical drag-to-resize tab strip in Chrome's Side Panel and open it from the popup.
-   - **Data collection:** No user data is collected, stored, or transmitted.
 
 ## Project Structure
 
@@ -84,6 +64,9 @@ tab-group-expander/
 │   ├── icon16.png    # 16x16 toolbar icon
 │   ├── icon48.png    # 48x48 extensions page icon
 │   └── icon128.png   # 128x128 Chrome Web Store icon
+├── scripts/
+│   └── package.js    # Cross-platform Chrome Web Store .zip builder
+├── STORE_LISTING.md  # Ready-to-paste Chrome Web Store copy & justifications
 ├── README.md
 └── .gitignore
 ```

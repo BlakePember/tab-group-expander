@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "TabGroup Expander",
   "version": "1.0.0",
-  "description": "Quickly extend and shrink Chrome tab groups using keyboard shortcuts.",
+  "description": "Quickly extend and shrink Chrome tab groups with keyboard shortcuts or by dragging group borders in the Side Panel.",
   "permissions": [
     "tabs",
     "tabGroups",
