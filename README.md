@@ -2,6 +2,26 @@
 
 A lightweight Chrome Extension (Manifest V3) that lets you quickly extend and shrink Chrome tab groups using keyboard shortcuts—or by dragging tab group borders directly in Chrome's Side Panel.
 
+[![Chrome Web Store](https://img.shields.io/badge/Chrome%20Web%20Store-Install-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/tabgroup-expander/bmjhofifgidniioigjmfnbmpjciciklp)
+
+**[Install TabGroup Expander on the Chrome Web Store →](https://chromewebstore.google.com/detail/tabgroup-expander/bmjhofifgidniioigjmfnbmpjciciklp)**
+
+## Installation
+
+### Install from the Chrome Web Store (Recommended)
+
+1. Open the [TabGroup Expander Chrome Web Store listing](https://chromewebstore.google.com/detail/tabgroup-expander/bmjhofifgidniioigjmfnbmpjciciklp).
+2. Click **Add to Chrome** to install.
+3. *(Optional)* Pin the extension to your toolbar to quickly open the **Drag Panel** or customize shortcuts at `chrome://extensions/shortcuts`.
+
+### Manual Installation / Local Development
+
+1. Clone or download this repository (`tab-group-expander`).
+2. Open Chrome and navigate to `chrome://extensions`.
+3. Enable **Developer mode** using the toggle in the top-right corner.
+4. Click **Load unpacked** and select the `tab-group-expander` folder (the directory containing `manifest.json`).
+5. *(Optional)* Visit `chrome://extensions/shortcuts` to verify or customize the keybindings.
+
 ## Features
 
 - **Extend Group Right** (`Alt+Shift+Right` / `Option+Shift+Right`): Absorbs the tab immediately to the right of the active tab's group. If the active tab isn't grouped yet, creates a new group with the active tab and its right neighbor.
@@ -28,14 +48,6 @@ A lightweight Chrome Extension (Manifest V3) that lets you quickly extend and sh
 - **Other tab groups:** Both keyboard commands and Side Panel border drags stop cleanly at neighboring tab groups instead of stealing tabs.
 - **Group dissolution:** Shrinking away the last tab in a group via keyboard or mouse drag cleanly ends the operation.
 - **Multi-window safety:** All tab and group queries are strictly scoped to the current window.
-
-## Load Unpacked (Local Development)
-
-1. Clone or download this repository (`tab-group-expander`).
-2. Open Chrome and navigate to `chrome://extensions`.
-3. Enable **Developer mode** using the toggle in the top-right corner.
-4. Click **Load unpacked** and select the `tab-group-expander` folder (the directory containing `manifest.json`).
-5. *(Optional)* Visit `chrome://extensions/shortcuts` to verify or customize the keybindings.
 
 ## Package for the Chrome Web Store
 
